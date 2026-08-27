@@ -49,39 +49,45 @@ function updateOperator(operatorInput){
     display.textContent += ` ${operator} `;
 }
 
-function updateSecondNumber(number){
-    number = +number.parseFloat().toFixed(2);
-    let numberString = number + '';
-    display.textContent += numberString;
-}
-
-
 function seperateTwoNumbers(string){
-    const twoNumbers = string.split(operator);
+    const twoNumbers = string.split(" ");
     console.log(twoNumbers);
     firstNumber = parseFloat(twoNumbers[0]);
-    secondNumber = parseFloat(twoNumbers[1]);
+    secondNumber = parseFloat(twoNumbers[2]);
 
     firstNumber = +firstNumber.toFixed(2);
     secondNumber = +secondNumber.toFixed(2);
 }
 
+
+let hasOperator = false;
 numberBtn.forEach((btn) => btn.addEventListener('click', (e) => {
     updateFirstNumber(e.target.textContent);
 }))
 
 operatorBtn.forEach((btn) => btn.addEventListener('click', (e) => {
+    if(!hasOperator){
+        updateOperator(e.target.textContent);
+        hasOperator = true;
+    } else{
+    seperateTwoNumbers(display.textContent);
+    let result = +parseFloat(operate(firstNumber,operator,secondNumber)).toFixed(2);
+    result = result + '';     
+    display.textContent = result;
     updateOperator(e.target.textContent);
+    }
+    
 }))
 
 clearBtn.addEventListener('click', () => {
     display.textContent = "";
+    hasOperator = false;
 })
 
 equalBtn.addEventListener('click',() => {
     seperateTwoNumbers(display.textContent);
     let result = +parseFloat(operate(firstNumber,operator,secondNumber)).toFixed(2);
-    result = result + '';  
+    result = result + '';     
     display.textContent = result;
     
 })
