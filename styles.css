@@ -9,6 +9,7 @@ body{
     display: flex;
     justify-content: center;
     align-items: center;
+    background-color: #ff6f91;
 }
 
 .calc-container{
@@ -22,8 +23,9 @@ body{
     padding: 15px;
     height: 600px;
     width: 400px;
-    border: 25px;
-    border: 3px solid aqua;
+    border: 40px;
+    border: 10px solid #ff9671;
+    background-color: #ff9671;
 }
 
 .calc-display{
@@ -32,19 +34,24 @@ body{
     justify-content: center;
     align-items: center;
     font-size: 50px;
-    border: 1px solid black;
+    border: 1px solid #ffc75f;
+    border-radius: 25px;
     height: 100px;
     width: 400px;
+    background-color: #ffc75f;
 }
 
 .calc-body{
-
+    margin-top: 20px;
     box-sizing: border-box;
     display: flex;
     justify-content: center;
     flex-grow: 0;
     width: 400px;
     height: 450px;
+    background-color: #ffc75f;
+    border: 3px solid #ffc75f;
+    border-radius: 25px;
 }
 
 .calc-numbers{
@@ -53,20 +60,47 @@ body{
     justify-content: center;
     align-items: center;
     flex-grow: 0;
+    margin-top: 20px;
     width: 300px;
     height: 400px;
 }
 
-.number,.operator,.clear, .equal{
+button{
+    transition: 0.2s;
+}
+
+button:hover{
+    opacity: 0.75;
+}
+
+.dummy{
+    background-color: transparent;
+    font-size: 0px;
+}
+.backspace{
+    font-size: 20px;
+}
+
+.number,.operator,.clear, .equal, .decimal, .backspace, .dummy{
     width: 80px;
     height: 80px;
     border: 3px gray;
     border-radius: 25px;
 }
 
-.dummy{
-    font-size: 0;
-    background-color: transparent;
+.clear, .equal, .decimal{
+    background-color: #fbeaff;
+}
+
+.operator{
+    background-color: #f9f971c8
+}
+.number{
+    background-color: #ff6f91;
+}
+
+.backspace{
+    background-color: #b39cd0;
 }
 .row{
     height: 90px;

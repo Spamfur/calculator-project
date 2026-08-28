@@ -36,6 +36,8 @@ let numberBtn = document.querySelectorAll(".number");
 let operatorBtn = document.querySelectorAll(".operator");
 let clearBtn = document.querySelector(".clear");
 let equalBtn = document.querySelector(".equal");
+let decimalBtn = document.querySelector(".decimal");
+let backspaceBtn = document.querySelector(".backspace");
 
 function updateFirstNumber(number){
     number = +parseFloat(number).toFixed(2);
@@ -45,25 +47,52 @@ function updateFirstNumber(number){
 }
 
 function updateOperator(operatorInput){
+    if(!display.textContent.includes("ERROR:")){
     operator = operatorInput;
     display.textContent += ` ${operator} `;
+    }
 }
 
 function seperateTwoNumbers(string){
     const twoNumbers = string.split(" ");
     console.log(twoNumbers);
-    firstNumber = parseFloat(twoNumbers[0]);
-    secondNumber = parseFloat(twoNumbers[2]);
-    firstNumber = +firstNumber.toFixed(2);
-    secondNumber = +secondNumber.toFixed(2);
+    firstNumber = +parseFloat(twoNumbers[0]).toFixed(2);
+    secondNumber = +parseFloat(twoNumbers[2]).toFixed(2);
+}
+
+function disableButtons(){
+    numberBtn.forEach((btn) => btn.disabled = true);
+    operatorBtn.forEach((btn) => btn.disabled = true);
+    equalBtn.disabled = true;
+    decimalBtn.disabled = true;
+    backspaceBtn.disabled = true;
+}
+
+function enableButtons(){
+    numberBtn.forEach((btn) => btn.disabled = false);
+    operatorBtn.forEach((btn) => btn.disabled = false);
+    equalBtn.disabled = false;
+    decimalBtn.disabled = false;
+    backspaceBtn.disabled = false;
+}
+
+function clearData(){
+    firstNumber = undefined;
+    operator = "";
+    secondNumber = undefined;
 }
 
 function parseAndDisplayResult(){
     seperateTwoNumbers(display.textContent);
-    if(Number.isNaN(firstNumber) || Number.isNaN(secondNumber)){
-        
+    if(Number.isNaN(firstNumber) || Number.isNaN(secondNumber)){ 
+        document.getElementById("display").style.fontSize = "25px";     
         display.textContent = "ERROR: Invalid operation";
-    } else if(secondNumber === 0 && operator === '/'){
+        disableButtons();
+
+        
+    } else if(secondNumber === 0 && operator === '/'){ 
+        document.getElementById("display").style.fontSize = "25px"; 
+        disableButtons();
         display.textContent = "ERROR: Cannot divide by zero";
     }else {
         let result = +parseFloat(operate(firstNumber,operator,secondNumber)).toFixed(2);
@@ -76,6 +105,7 @@ function parseAndDisplayResult(){
 let hasOperator = false;
 let equalPressed = false;
 numberBtn.forEach((btn) => btn.addEventListener('click', (e) => {
+    backspaceBtn.disabled = false;
     if(equalPressed){
         display.textContent = "";
         equalPressed = false;
@@ -84,10 +114,15 @@ numberBtn.forEach((btn) => btn.addEventListener('click', (e) => {
 }))
 
 operatorBtn.forEach((btn) => btn.addEventListener('click', (e) => {
-    if(!hasOperator){
+    backspaceBtn.disabled = true;
+    if(!hasOperator && equalPressed === false){
         updateOperator(e.target.textContent);
-        hasOperator = true;
-    } else{
+        hasOperator = true; 
+    } else if(equalPressed === true){
+        display.textContent = "";
+        operator = "";
+        equalPressed = false;
+    }else{
     parseAndDisplayResult();
     updateOperator(e.target.textContent);
     }
@@ -95,7 +130,10 @@ operatorBtn.forEach((btn) => btn.addEventListener('click', (e) => {
 }))
 
 clearBtn.addEventListener('click', () => {
+    document.getElementById("display").style.fontSize = "50px"; 
+    enableButtons();
     display.textContent = "";
+    clearData();
     hasOperator = false;
 })
 
@@ -105,5 +143,16 @@ equalBtn.addEventListener('click',() => {
     equalPressed = true;
 })
 
+decimalBtn.addEventListener('click',(e) => {
+    if(!display.textContent.includes(".") && display.textContent != ""){
+        display.textContent += ".";
+        decimalBtn.disabled = true;
+    }
+})
 
+backspaceBtn.addEventListener('click',(e) => {
+    if(display.textContent != "" && equalPressed == false && display.textContent.slice(-1) != " "){
+    display.textContent = display.textContent.slice(0,-1);
+    }
+})
 
