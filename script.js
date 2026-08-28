@@ -54,14 +54,32 @@ function seperateTwoNumbers(string){
     console.log(twoNumbers);
     firstNumber = parseFloat(twoNumbers[0]);
     secondNumber = parseFloat(twoNumbers[2]);
-
     firstNumber = +firstNumber.toFixed(2);
     secondNumber = +secondNumber.toFixed(2);
 }
 
+function parseAndDisplayResult(){
+    seperateTwoNumbers(display.textContent);
+    if(Number.isNaN(firstNumber) || Number.isNaN(secondNumber)){
+        
+        display.textContent = "ERROR: Invalid operation";
+    } else if(secondNumber === 0 && operator === '/'){
+        display.textContent = "ERROR: Cannot divide by zero";
+    }else {
+        let result = +parseFloat(operate(firstNumber,operator,secondNumber)).toFixed(2);
+        result = result + '';     
+        display.textContent = result;
+        console.log(`First number: ${firstNumber} Second number: ${secondNumber}`);  
+    }
+}
 
 let hasOperator = false;
+let equalPressed = false;
 numberBtn.forEach((btn) => btn.addEventListener('click', (e) => {
+    if(equalPressed){
+        display.textContent = "";
+        equalPressed = false;
+    }
     updateFirstNumber(e.target.textContent);
 }))
 
@@ -70,10 +88,7 @@ operatorBtn.forEach((btn) => btn.addEventListener('click', (e) => {
         updateOperator(e.target.textContent);
         hasOperator = true;
     } else{
-    seperateTwoNumbers(display.textContent);
-    let result = +parseFloat(operate(firstNumber,operator,secondNumber)).toFixed(2);
-    result = result + '';     
-    display.textContent = result;
+    parseAndDisplayResult();
     updateOperator(e.target.textContent);
     }
     
@@ -85,11 +100,9 @@ clearBtn.addEventListener('click', () => {
 })
 
 equalBtn.addEventListener('click',() => {
-    seperateTwoNumbers(display.textContent);
-    let result = +parseFloat(operate(firstNumber,operator,secondNumber)).toFixed(2);
-    result = result + '';     
-    display.textContent = result;
-    
+    parseAndDisplayResult();
+    hasOperator = false; 
+    equalPressed = true;
 })
 
 
